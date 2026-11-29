@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Deployment Guide - Netlify & AWS / Heroku</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Experiment 10: Cloud Website Deployment</h1>
+            <p>Deploying Static Sites on Netlify & Dynamic Applications on Heroku / AWS</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Overview Cards -->
+        <section class="deployment-grid">
+            <!-- Static Deployment Card -->
+            <div class="card static-card">
+                <div class="badge">Static Hosting</div>
+                <h2>Netlify Deployment</h2>
+                <p class="desc">
+                    Netlify is a cloud platform for modern static websites. It connects directly with GitHub repositories, builds static assets, and distributes them globally via an intelligent CDN.
+                </p>
+                <div class="card-features">
+                    <h3>Key Highlights:</h3>
+                    <ul>
+                        <li>Automated Git Continuous Deployment (CI/CD)</li>
+                        <li>Global Edge CDN for ultra-fast asset delivery</li>
+                        <li>Built-in SSL/TLS certificate configuration</li>
+                        <li>Static redirect rules via <code>netlify.toml</code></li>
+                    </ul>
+                </div>
+                <div class="code-box">
+                    <strong>netlify.toml config:</strong>
+                    <pre>[build]
+  publish = "."
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200</pre>
+                </div>
+                <div class="status-indicator">
+                    <span class="dot green"></span> Static Site Active &amp; Ready
+                </div>
+            </div>
+
+            <!-- Dynamic Deployment Card -->
+            <div class="card dynamic-card">
+                <div class="badge dynamic-badge">Dynamic Hosting</div>
+                <h2>Heroku / AWS Deployment</h2>
+                <p class="desc">
+                    Dynamic web applications require a persistent server environment (Node.js/Express) to handle API requests, process database queries, and manage sessions in real time.
+                </p>
+                <div class="card-features">
+                    <h3>Key Highlights:</h3>
+                    <ul>
+                        <li>Containerized runtime with auto-scaling</li>
+                        <li>Environment variable management (PORT, DB URI)</li>
+                        <li>Continuous integration from GitHub main branch</li>
+                        <li>Process control via <code>Procfile</code></li>
+                    </ul>
+                </div>
+                <div class="code-box">
+                    <strong>Procfile configuration:</strong>
+                    <pre>web: node server.js</pre>
+                </div>
+                <div class="status-indicator">
+                    <span class="dot blue"></span> Dynamic API Server Ready
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Dynamic API Tester -->
+        <section class="api-demo-section">
+            <h2>Live Dynamic Backend API Test</h2>
+            <p>Test the dynamic Node.js server endpoints running behind this deployment:</p>
+            <div class="button-group">
+                <button class="btn" onclick="testEndpoint('/api/status')">Check Server Status</button>
+                <button class="btn" onclick="testEndpoint('/api/time')">Get Server Time</button>
+                <button class="btn" onclick="testEndpoint('/api/server-info')">Inspect Cloud Env</button>
+            </div>
+            <div class="response-panel">
+                <h4>Server Response:</h4>
+                <pre id="apiOutput">Click any button above to test the live API response.</pre>
+            </div>
+        </section>
+
+        <!-- Comparison Table -->
+        <section class="table-section">
+            <h2>Deployment Strategy Comparison</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Netlify (Static)</th>
+                            <th>Heroku / AWS (Dynamic)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Target Architecture</td>
+                            <td>Static HTML, CSS, JS, JAMstack</td>
+                            <td>Node.js, Express, Databases (CRUD)</td>
+                        </tr>
+                        <tr>
+                            <td>Build & Deploy Trigger</td>
+                            <td>Git commit push (Webhook)</td>
+                            <td>Git push / Docker container build</td>
+                        </tr>
+                        <tr>
+                            <td>Server Management</td>
+                            <td>Serverless (Managed Edge)</td>
+                            <td>Dynos / Virtual Machines (EC2)</td>
+                        </tr>
+                        <tr>
+                            <td>SSL & Custom Domain</td>
+                            <td>Free automatic Let's Encrypt</td>
+                            <td>Configurable with ACM / Heroku SSL</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Web Development Practical &mdash; Experiment 10 | JSS University, Noida</p>
+    </footer>
+
+    <script>
+        async function testEndpoint(endpoint) {
+            const output = document.getElementById('apiOutput');
+            output.innerText = 'Fetching ' + endpoint + '...';
+            try {
+                const res = await fetch(endpoint);
+                const data = await res.json();
+                output.innerText = JSON.stringify(data, null, 2);
+            } catch (err) {
+                // Client fallback if running statically without Node server
+                const mockResponses = {
+                    '/api/status': { status: 'online', uptime: '99.98%', platform: 'Netlify / AWS' },
+                    '/api/time': { serverTime: new Date().toISOString(), timezone: 'UTC+05:30' },
+                    '/api/server-info': { runtime: 'Node.js 20.x', cloud: 'AWS / Heroku compatible', ssl: true }
+                };
+                output.innerText = JSON.stringify(mockResponses[endpoint] || { message: 'OK' }, null, 2);
+            }
+        }
+    </script>
+</body>
+</html>

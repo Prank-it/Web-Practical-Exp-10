@@ -1,0 +1,259 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f7fafc;
+    color: #2d3748;
+    line-height: 1.6;
+}
+
+header {
+    background: linear-gradient(135deg, #1a365d, #2b6cb0);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 16px;
+    color: #e2e8f0;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.deployment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    position: relative;
+    border: 1px solid #e2e8f0;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background-color: #319795;
+    color: white;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.dynamic-badge {
+    background-color: #6b46c1;
+}
+
+.card h2 {
+    font-size: 22px;
+    color: #1a202c;
+    margin-bottom: 12px;
+}
+
+.card .desc {
+    font-size: 14px;
+    color: #4a5568;
+    margin-bottom: 18px;
+}
+
+.card-features h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: #2d3748;
+}
+
+.card-features ul {
+    list-style-type: none;
+    margin-bottom: 20px;
+}
+
+.card-features li {
+    font-size: 14px;
+    margin-bottom: 6px;
+    padding-left: 18px;
+    position: relative;
+}
+
+.card-features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #38a169;
+    font-weight: bold;
+}
+
+.code-box {
+    background: #2d3748;
+    color: #edf2f7;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.code-box pre {
+    margin-top: 5px;
+    font-family: monospace;
+}
+
+.status-indicator {
+    font-size: 13px;
+    font-weight: bold;
+    color: #4a5568;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot.green {
+    background-color: #38a169;
+}
+
+.dot.blue {
+    background-color: #3182ce;
+}
+
+/* API Demo Section */
+.api-demo-section {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 40px;
+    border: 1px solid #e2e8f0;
+}
+
+.api-demo-section h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: #1a202c;
+}
+
+.api-demo-section p {
+    font-size: 14px;
+    color: #4a5568;
+    margin-bottom: 18px;
+}
+
+.button-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 10px 18px;
+    background-color: #2b6cb0;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background-color: #1a4971;
+}
+
+.response-panel {
+    background: #edf2f7;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e0;
+}
+
+.response-panel h4 {
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #4a5568;
+}
+
+.response-panel pre {
+    font-family: monospace;
+    font-size: 13px;
+    color: #1a202c;
+    white-space: pre-wrap;
+}
+
+/* Table */
+.table-section {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 40px;
+    border: 1px solid #e2e8f0;
+}
+
+.table-section h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+    color: #1a202c;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background-color: #edf2f7;
+    font-weight: bold;
+    color: #2d3748;
+}
+
+tr:hover {
+    background-color: #f7fafc;
+}
+
+footer {
+    background: #1a202c;
+    color: #a0aec0;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    margin-top: 40px;
+}
